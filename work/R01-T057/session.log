@@ -1,0 +1,25 @@
+R01-T057 test session
+
+Platform: Ubuntu 24.04.5 LTS (Linux aarch64 Docker container)
+Shell: GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)
+comm: comm (GNU coreutils) 9.4
+Locale: LC_ALL=C
+
+Command:
+$ LC_ALL=C bash work/R01-T057/check.sh
+
+Output:
+PASS: default comm columns
+PASS: comm -1 suppresses Class A-only column
+PASS: comm -2 suppresses Class B-only column
+PASS: comm -3 suppresses common column
+PASS: Q1: names in both classes
+PASS: Q2: names only in Class A
+PASS: Q3: names only in Class B
+PASS: Q4: names in exactly one class
+PASS: Q5: count of names in both classes
+PASS: unsorted input produces the expected GNU comm warning.
+PASS: sort -u fixes input before comm
+All R01-T057 checks passed.
+
+Exit status: 0

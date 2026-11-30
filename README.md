@@ -2851,36 +2851,59 @@ diff fileA fileB --strip-trailing-cr
 
 ##### Find common/differing lines
 ```bash
-# having two sorted and uniqed files (for example after running `$ sort -uo fileA fileA` and same for fileB):
-# ------
-# fileA:
-# ------
-# joey
-# kitten
-# piglet
-# puppy
-# ------
-# fileB:
-# ------
-# calf
-# chick
-# joey
-# puppy
+# Use the same locale when sorting and comparing both files.
+export LC_ALL=C
+
+# comm compares two sorted files and prints three tab-separated columns:
+# 1. Lines only in fileA
+# 2. Lines only in fileB
+# 3. Lines present in both files
 #
-# Find lines in both files
+# Example class rosters (both files must be sorted in the same locale):
+# fileA (Class A): Ava, Ben, Chloe, Mia, Noah
+# fileB (Class B): Ben, Ella, Mia, Owen
+#
+# Show all three columns:
+comm fileA fileB
+# Ava
+#                 Ben
+# Chloe
+#         Ella
+#                 Mia
+# Noah
+#         Owen
+#
+# Suppress column 1 (only in fileA):
+comm -1 fileA fileB
+#
+# Suppress column 2 (only in fileB):
+comm -2 fileA fileB
+#
+# Suppress column 3 (common to both):
+comm -3 fileA fileB
+#
+# Find lines present in both files:
 comm -12 fileA fileB
-# joey
-# puppy
+# Ben
+# Mia
 #
-# Find lines in fileB that are NOT in fileA
+# Find lines only in fileB:
 comm -13 fileA fileB
-# calf
-# chick
+# Ella
+# Owen
 #
-# Find lines in fileA that are NOT in fileB
+# Find lines only in fileA:
 comm -23 fileA fileB
-# kitten
-# piglet
+# Ava
+# Chloe
+# Noah
+#
+# If file 1 is not sorted, GNU comm can warn:
+# comm: file 1 is not in sorted order
+# Sort and remove duplicates in both files before comparing:
+LC_ALL=C sort -u fileA -o fileA
+LC_ALL=C sort -u fileB -o fileB
+comm fileA fileB
 ```
 
 ##### Number a file (e.g. fileA)
