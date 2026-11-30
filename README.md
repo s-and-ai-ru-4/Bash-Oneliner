@@ -2108,7 +2108,12 @@ lastlog
 ```
 ##### Check last reboot history
 ```bash
+# last reads login and reboot records from the binary /var/log/wtmp file
 last reboot
+
+# alternatives for the last boot time (work even if /var/log/wtmp is empty or rotated)
+who -b
+uptime -s
 ```
 
 ##### Edit path for all users
