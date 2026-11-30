@@ -797,6 +797,11 @@ for i in T000086_1.02.n T000086_1.02.p; do sed "s/$/\t${i/*./}/" $i; done >T0000
 ##### Remove newline\ nextline
 ```bash
 sed ':a;N;$!ba;s/\n//g'
+# the loop above reads the WHOLE input into sed's pattern space before deleting \n (heavy on big files)
+# simpler: tr streams the input and uses constant memory (also removes the final newline)
+tr -d '\n' < file
+# GNU sed: -z reads NUL-separated "lines" (a text file is one record), same result, still loads it all into memory
+sed -z 's/\n//g' file
 ```
 
 ##### Print a particular line (e.g. 123th line)
