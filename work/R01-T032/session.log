@@ -1,0 +1,125 @@
+Interactive Session Log for Task R01-T032
+Student: Vishnu Kumawat (2601010389)
+Platform: macOS (Darwin arm64) & GNU coreutils / GNU sed 4.10 / BSD sed
+
+================================================================================
+1. In-place editing with backup (-i.bak) and comparison with cmp
+================================================================================
+$ cat << 'EOF' > f
+apple
+bbo line 1
+banana
+bbo line 2
+cherry
+EOF
+
+$ cp f f.orig
+
+$ sed -i.bak '/bbo/d' f
+
+$ cat f
+apple
+banana
+cherry
+
+$ cat f.bak
+apple
+bbo line 1
+banana
+bbo line 2
+cherry
+
+$ cmp f.orig f.bak
+$ echo "cmp exit status: $?"
+cmp exit status: 0
+--> f.bak is byte-for-byte identical to original f before edit.
+--> f has all 'bbo' lines successfully deleted.
+
+================================================================================
+2. Inode check before and after sed -i
+================================================================================
+$ stat -f "Inode: %i, Mode: %Sp" f
+Inode: 15705776, Mode: -rw-r--r--
+
+$ sed -i 's/banana/blueberry/' f
+
+$ stat -f "Inode: %i, Mode: %Sp" f
+Inode: 15705777, Mode: -rw-r--r--
+--> Inode changed from 15705776 to 15705777 because sed replaces the file via atomic rename of a temporary file.
+
+================================================================================
+3. Symlink behavior: plain -i vs --follow-symlinks
+================================================================================
+$ echo "original target content" > target_file
+$ ln -s target_file symlink_file
+$ ls -l symlink_file target_file
+lrwxr-xr-x  1 vishnukumawat  staff  11 Nov 30 15:02 symlink_file -> target_file
+-rw-r--r--  1 vishnukumawat  staff  24 Nov 30 15:02 target_file
+
+--- Running plain sed -i on symlink ---
+$ sed -i 's/original/modified/' symlink_file
+$ ls -l symlink_file target_file
+-rw-r--r--  1 vishnukumawat  staff  24 Nov 30 15:02 symlink_file
+-rw-r--r--  1 vishnukumawat  staff  24 Nov 30 15:02 target_file
+
+$ cat symlink_file
+modified target content
+$ cat target_file
+original target content
+--> The symlink was replaced by a regular file! The target file was NOT modified.
+
+--- Running sed -i --follow-symlinks ---
+$ echo "target data 2" > target2
+$ ln -s target2 symlink2
+$ ls -l symlink2 target2
+lrwxr-xr-x  1 vishnukumawat  staff  7 Nov 30 15:02 symlink2 -> target2
+-rw-r--r--  1 vishnukumawat  staff 14 Nov 30 15:02 target2
+
+$ sed -i --follow-symlinks 's/data/updated/' symlink2
+$ ls -l symlink2 target2
+lrwxr-xr-x  1 vishnukumawat  staff  7 Nov 30 15:02 symlink2 -> target2
+-rw-r--r--  1 vishnukumawat  staff 17 Nov 30 15:02 target2
+
+$ cat symlink2
+target updated 2
+$ cat target2
+target updated 2
+--> Symlink is preserved as a link; target2 was updated in place.
+
+================================================================================
+4. macOS / BSD sed syntax differences
+================================================================================
+$ echo "hello world" > mac_test
+$ /usr/bin/sed -i 's/world/there/' mac_test
+sed: 1: "mac_test": invalid command code m
+
+$ /usr/bin/sed -i '' 's/world/there/' mac_test
+$ cat mac_test
+hello there
+--> macOS BSD sed requires empty quotes -i '' to prevent treating the script argument as backup suffix.
+
+================================================================================
+5. Automated test execution
+================================================================================
+$ bats work/R01-T032/test.bats
+1..6
+ok 1 sed -i.bak leaves f.bak identical to original (cmp) and f without bbo lines
+ok 2 plain sed -i replaces a symlink with a regular file (breaks the link)
+ok 3 sed -i --follow-symlinks edits target file in place and preserves symlink
+ok 4 sed -i changes the inode number of the edited file
+ok 5 macOS / BSD sed requires empty string -i '' for in-place edit without backup
+ok 6 README L643 entry contains sed -i.bak and macOS sed note
+
+$ ./work/R01-T032/check.sh
+=== Running R01-T032 Automated Checks ===
+Platform: Darwin arm64
+Bash version: 3.2.57(1)-release
+Running Bats tests via /opt/homebrew/bin/bats...
+1..6
+ok 1 sed -i.bak leaves f.bak identical to original (cmp) and f without bbo lines
+ok 2 plain sed -i replaces a symlink with a regular file (breaks the link)
+ok 3 sed -i --follow-symlinks edits target file in place and preserves symlink
+ok 4 sed -i changes the inode number of the edited file
+ok 5 macOS / BSD sed requires empty string -i '' for in-place edit without backup
+ok 6 README L643 entry contains sed -i.bak and macOS sed note
+✅ All Bats tests passed!
