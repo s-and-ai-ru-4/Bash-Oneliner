@@ -1,0 +1,15 @@
+set -o history
+echo alpha beta gamma
+!!
+!!:p
+echo hello world
+!!:s/hello/goodbye/
+echo one two three
+echo !!:0
+echo one two three
+echo !!:$
+shopt -s histverify
+whoami
+sudo !!
+
+exit

@@ -78,6 +78,11 @@ Esc + c
 !!
 # run the previous command using sudo
 sudo !!
+# safety tip: print the last command without running it (it is still added to history)
+!!:p
+# make history expansions (!!, !$, ...) go back to the prompt for review instead of running at once
+shopt -s histverify
+sudo !!   # now shows "sudo <last command>" on the prompt; press Enter to run it
 ```
 
 ##### Run last command and change some parameter using caret substitution (e.g. last command: echo 'aaa' -> rerun as: echo 'bbb')

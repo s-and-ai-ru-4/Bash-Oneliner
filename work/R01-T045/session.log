@@ -1,0 +1,34 @@
+Script started on 2026-11-30 14:08:36+05:30 [COMMAND="HISTFILE=/dev/null PS1='$ ' bash --norc -i < input.txt" <not executed on terminal>]
+$ set -o history
+$ echo alpha beta gamma
+alpha beta gamma
+$ !!
+echo alpha beta gamma
+alpha beta gamma
+$ !!:p
+echo alpha beta gamma
+$ echo hello world
+hello world
+$ !!:s/hello/goodbye/
+echo goodbye world
+goodbye world
+$ echo one two three
+one two three
+$ echo !!:0
+echo echo
+echo
+$ echo one two three
+one two three
+$ echo !!:$
+echo three
+three
+$ shopt -s histverify
+$ whoami
+root
+$ sudo !!
+$ sudo whoami
+root
+$ exit
+exit
+
+Script done on 2026-11-30 14:08:36+05:30 [COMMAND_EXIT_CODE="0"]
