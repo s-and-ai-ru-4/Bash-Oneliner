@@ -3205,6 +3205,17 @@ export LC_ALL=C
 
 # to revert:
 unset LC_ALL
+
+# C sorts by ASCII byte value ('B'=66, '_'=95, 'a'=97), unlike UTF-8 locale collation:
+printf '%s\n' B a _ | LC_ALL=C sort
+# B
+# _
+# a
+
+printf '%s\n' B a _ | LC_ALL=en_US.UTF-8 sort
+# _
+# a
+# B
 ```
 ##### Encode strings as Base64 strings
 ```bash
