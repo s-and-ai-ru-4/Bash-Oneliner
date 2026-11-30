@@ -2135,7 +2135,10 @@ nproc --all
 
 ##### Show jobs and PID
 ```bash
-jobs -l
+jobs -l          # list jobs with job ID, PID, status, and command
+jobs -p          # print only the PIDs of background jobs
+kill %1          # terminate job 1 by job ID
+disown %1        # detach job 1 from the shell's job table
 ```
 
 ##### List all running services

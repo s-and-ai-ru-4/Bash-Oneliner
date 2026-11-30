@@ -1,0 +1,35 @@
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+[?1034h$ sleep 100 &
+[1] 36341
+$ sleep 100 &
+[2] 36342
+$ sleep 200
+^Z
+[3]+  Stopped                 sleep 200
+$ jobs -l
+[1]  36341 Running                 sleep 100 &
+[2]- 36342 Running                 sleep 100 &
+[3]+ 36347 Suspended: 18           sleep 200
+$ bg
+[3]+ sleep 200 &
+$ jobs -l
+[1]  36341 Running                 sleep 100 &
+[2]- 36342 Running                 sleep 100 &
+[3]+ 36347 Running                 sleep 200 &
+$ kill %2
+$ jobs -l
+[1]  36341 Running                 sleep 100 &
+[2]- 36342 Terminated: 15          sleep 100
+[3]+ 36347 Running                 sleep 200 &
+$ disown %1
+$ jobs -l
+[3]+ 36347 Running                 sleep 200 &
+$ fg %3
+sleep 200
+^C
+$ jobs -l
+$ exit
+exit
