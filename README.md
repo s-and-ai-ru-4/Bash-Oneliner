@@ -3558,7 +3558,275 @@ htop
 
 ##### Press any key to continue
 ```bash
-read -rsp $'Press any key to continue...\n' -n1 key
+read -rsp ```
+
+##### Run sql-like command on files from terminal
+```bash
+# download:
+# https://github.com/harelba/q
+# example:
+q -d "," "select c3,c4,c5 from /path/to/file.txt where c3='foo' and c5='boo'"
+```
+
+##### Pass password to ssh
+```bash
+sshpass -p mypassword ssh root@10.102.14.88 "df -h"
+```
+
+##### Wait for a pid (job) to complete
+```bash
+wait %1
+# or
+wait $PID
+wait ${!}
+#wait ${!} to wait till the last background process ($! is the PID of the last background process)
+```
+
+##### Convert pdf to txt
+```bash
+sudo apt-get install poppler-utils
+pdftotext example.pdf example.txt
+```
+
+##### List only directory
+```bash
+ls -d */
+```
+
+##### List one file per line.
+```bash
+ls -1
+# or list all, do not ignore entries starting with .
+ls -1a
+```
+
+##### Capture/record/save terminal output (capture everything you type and output)
+```bash
+script output.txt
+# start using terminal
+# to logout the screen session (stop saving the contents), type exit.
+```
+
+##### List contents of directories in a tree-like format.
+```bash
+tree
+# go to the directory you want to list, and type tree (sudo apt-get install tree)
+# output:
+# home/
+# └── project
+#     ├── 1
+#     ├── 2
+#     ├── 3
+#     ├── 4
+#     └── 5
+#
+
+# set level directories deep (e.g. level 1)
+tree -L 1
+# home/
+# └── project
+```
+
+##### Set up virtualenv(sandbox) for python
+```bash
+# 1. install virtualenv.
+sudo apt-get install virtualenv
+# 2. Create a directory (name it .venv or whatever name your want) for your new shiny isolated environment.
+virtualenv .venv
+# 3. source virtual bin
+source .venv/bin/activate
+# 4. you can check check if you are now inside a sandbox.
+type pip
+# 5. Now you can install your pip package, here requirements.txt is simply a txt file containing all the packages you want. (e.g tornado==4.5.3).
+pip install -r requirements.txt
+# 6. Exit virtual environment
+deactivate
+```
+
+
+
+> More coming!!
+Press any key to continue...\n' -n1 key
+# same, but continue automatically after 5 seconds
+# -t 5: timeout in seconds  -n1: return after 1 char  -r: keep backslashes literal
+# -s: don't echo the key    -p: prompt text           ```
+
+##### Run sql-like command on files from terminal
+```bash
+# download:
+# https://github.com/harelba/q
+# example:
+q -d "," "select c3,c4,c5 from /path/to/file.txt where c3='foo' and c5='boo'"
+```
+
+##### Pass password to ssh
+```bash
+sshpass -p mypassword ssh root@10.102.14.88 "df -h"
+```
+
+##### Wait for a pid (job) to complete
+```bash
+wait %1
+# or
+wait $PID
+wait ${!}
+#wait ${!} to wait till the last background process ($! is the PID of the last background process)
+```
+
+##### Convert pdf to txt
+```bash
+sudo apt-get install poppler-utils
+pdftotext example.pdf example.txt
+```
+
+##### List only directory
+```bash
+ls -d */
+```
+
+##### List one file per line.
+```bash
+ls -1
+# or list all, do not ignore entries starting with .
+ls -1a
+```
+
+##### Capture/record/save terminal output (capture everything you type and output)
+```bash
+script output.txt
+# start using terminal
+# to logout the screen session (stop saving the contents), type exit.
+```
+
+##### List contents of directories in a tree-like format.
+```bash
+tree
+# go to the directory you want to list, and type tree (sudo apt-get install tree)
+# output:
+# home/
+# └── project
+#     ├── 1
+#     ├── 2
+#     ├── 3
+#     ├── 4
+#     └── 5
+#
+
+# set level directories deep (e.g. level 1)
+tree -L 1
+# home/
+# └── project
+```
+
+##### Set up virtualenv(sandbox) for python
+```bash
+# 1. install virtualenv.
+sudo apt-get install virtualenv
+# 2. Create a directory (name it .venv or whatever name your want) for your new shiny isolated environment.
+virtualenv .venv
+# 3. source virtual bin
+source .venv/bin/activate
+# 4. you can check check if you are now inside a sandbox.
+type pip
+# 5. Now you can install your pip package, here requirements.txt is simply a txt file containing all the packages you want. (e.g tornado==4.5.3).
+pip install -r requirements.txt
+# 6. Exit virtual environment
+deactivate
+```
+
+
+
+> More coming!!
+...': lets \n be a real newline
+read -t 5 -n1 -rsp ```
+
+##### Run sql-like command on files from terminal
+```bash
+# download:
+# https://github.com/harelba/q
+# example:
+q -d "," "select c3,c4,c5 from /path/to/file.txt where c3='foo' and c5='boo'"
+```
+
+##### Pass password to ssh
+```bash
+sshpass -p mypassword ssh root@10.102.14.88 "df -h"
+```
+
+##### Wait for a pid (job) to complete
+```bash
+wait %1
+# or
+wait $PID
+wait ${!}
+#wait ${!} to wait till the last background process ($! is the PID of the last background process)
+```
+
+##### Convert pdf to txt
+```bash
+sudo apt-get install poppler-utils
+pdftotext example.pdf example.txt
+```
+
+##### List only directory
+```bash
+ls -d */
+```
+
+##### List one file per line.
+```bash
+ls -1
+# or list all, do not ignore entries starting with .
+ls -1a
+```
+
+##### Capture/record/save terminal output (capture everything you type and output)
+```bash
+script output.txt
+# start using terminal
+# to logout the screen session (stop saving the contents), type exit.
+```
+
+##### List contents of directories in a tree-like format.
+```bash
+tree
+# go to the directory you want to list, and type tree (sudo apt-get install tree)
+# output:
+# home/
+# └── project
+#     ├── 1
+#     ├── 2
+#     ├── 3
+#     ├── 4
+#     └── 5
+#
+
+# set level directories deep (e.g. level 1)
+tree -L 1
+# home/
+# └── project
+```
+
+##### Set up virtualenv(sandbox) for python
+```bash
+# 1. install virtualenv.
+sudo apt-get install virtualenv
+# 2. Create a directory (name it .venv or whatever name your want) for your new shiny isolated environment.
+virtualenv .venv
+# 3. source virtual bin
+source .venv/bin/activate
+# 4. you can check check if you are now inside a sandbox.
+type pip
+# 5. Now you can install your pip package, here requirements.txt is simply a txt file containing all the packages you want. (e.g tornado==4.5.3).
+pip install -r requirements.txt
+# 6. Exit virtual environment
+deactivate
+```
+
+
+
+> More coming!!
+Press any key to continue (or wait 5s)...\n' key
 ```
 
 ##### Run sql-like command on files from terminal
