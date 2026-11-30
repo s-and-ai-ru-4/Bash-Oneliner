@@ -1,0 +1,73 @@
+Interactive Session Log for Task R01-T029
+Student: Vishnu Kumawat (2601010389)
+Platform: Darwin arm64 (macOS)
+Tools: bash, find, wc, xargs, bats 1.14.0
+
+================================================================================
+1. Fixture Directory Structure
+================================================================================
+$ ls -la work/R01-T029/fixture
+total 24
+drwxr-xr-x  7 vishnukumawat  staff  224 Nov 30 16:02 .
+drwxr-xr-x  3 vishnukumawat  staff   96 Nov 30 16:02 ..
+-rw-r--r--  1 vishnukumawat  staff   14 Nov 30 16:02 file_2lines.txt
+-rw-r--r--  1 vishnukumawat  staff   35 Nov 30 16:02 file_5lines.txt
+-rw-r--r--  1 vishnukumawat  staff    0 Nov 30 16:02 file_empty.txt
+-rw-r--r--  1 vishnukumawat  staff   13 Nov 30 16:02 my notes.txt
+drwxr-xr-x  2 vishnukumawat  staff   64 Nov 30 16:02 subdir
+
+================================================================================
+2. Running the Original README Command
+================================================================================
+$ cd work/R01-T029/fixture
+$ ls | xargs -n1 wc -l
+       2 file_2lines.txt
+       5 file_5lines.txt
+       0 file_empty.txt
+wc: my: open: No such file or directory
+wc: notes.txt: open: No such file or directory
+wc: subdir: read: Is a directory
+
+--> Output shows individual line counts (2, 5, 0).
+--> 'my notes.txt' was split on space into 'my' and 'notes.txt', failing both.
+--> 'subdir' threw an 'Is a directory' error.
+--> The command did NOT count the files.
+
+================================================================================
+3. Running the Correct File Counter
+================================================================================
+$ ./work/R01-T029/count_files.sh work/R01-T029/fixture
+4
+
+$ find work/R01-T029/fixture -maxdepth 1 -type f | wc -l | tr -d ' '
+4
+
+--> Exactly 4 regular files counted, ignoring 'subdir' and handling 'my notes.txt'.
+
+================================================================================
+4. Automated Test Suite Execution
+================================================================================
+$ bats work/R01-T029/test.bats
+1..7
+ok 1 README command prints line count per file instead of file count
+ok 2 README command fails on filenames with spaces ('my notes.txt')
+ok 3 README command fails on directories in listing ('subdir')
+ok 4 count_files.sh returns 4 for the fixture
+ok 5 count_files command via find and wc -l counts exactly 4 regular files
+ok 6 README has heading renamed to 'Count lines in each file'
+ok 7 README has a correct 'count files' entry using find
+
+$ ./work/R01-T029/check.sh
+=== Running R01-T029 Automated Checks ===
+Platform: Darwin arm64
+Bash version: 3.2.57(1)-release
+Running Bats tests via /opt/homebrew/bin/bats...
+1..7
+ok 1 README command prints line count per file instead of file count
+ok 2 README command fails on filenames with spaces ('my notes.txt')
+ok 3 README command fails on directories in listing ('subdir')
+ok 4 count_files.sh returns 4 for the fixture
+ok 5 count_files command via find and wc -l counts exactly 4 regular files
+ok 6 README has heading renamed to 'Count lines in each file'
+ok 7 README has a correct 'count files' entry using find
+✅ All Bats tests passed!
