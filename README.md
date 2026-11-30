@@ -1702,6 +1702,10 @@ ps aux --forest
 ##### Find maximum number of processes
 ```bash
 cat /proc/sys/kernel/pid_max
+# same value via sysctl: the highest PID the kernel will hand out (system-wide)
+sysctl kernel.pid_max
+# max number of processes the current user may run (RLIMIT_NPROC, per-user, inherited by this shell)
+ulimit -u
 ```
 
 ##### Print or control the kernel ring buffer
