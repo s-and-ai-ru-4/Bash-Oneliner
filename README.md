@@ -1321,9 +1321,12 @@ date --date @1615852800
 date +"%F %H:%M:%S"
 # 2023-03-11 16:17:09
 
-# print the time that is 1 day ago
+# print the time that is 1 day ago (GNU date)
 date -d"1 day ago" +"%F %H:%M:%S"
 # 2023-03-10 16:17:09
+
+# macOS / BSD equivalent (-d is GNU-specific; BSD date uses -v)
+date -v-1d +"%F %H:%M:%S"
 
 # print the time that is 7 days ago
 date -d"7 days ago" +"%F %H:%M:%S"

@@ -1,0 +1,59 @@
+name: R01-T060 Portable days_ago
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-days-ago:
+    name: Test days_ago.sh (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure ShellCheck is installed
+        run: |
+          set -euo pipefail
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            if [ "${RUNNER_OS:-}" = "macOS" ]; then
+              HOMEBREW_NO_AUTO_UPDATE=1 brew install shellcheck
+            else
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq shellcheck
+            fi
+          fi
+
+      - name: Run ShellCheck
+        run: |
+          set -euo pipefail
+          shellcheck --version
+          shellcheck work/R01-T060/days_ago.sh work/R01-T060/test.sh
+
+      - name: Compare days_ago.sh (0, 1, 7) against Python local calendar dates
+        run: |
+          set -euo pipefail
+          for n in 0 1 7; do
+            actual="$(bash work/R01-T060/days_ago.sh "$n")"
+            expected="$(python3 -c 'import datetime, sys; n = int(sys.argv[1]); print((datetime.date.today() - datetime.timedelta(days=n)).strftime("%Y-%m-%d"))' "$n")"
+            printf 'N=%s: days_ago.sh=%s python3=%s\n' "$n" "$actual" "$expected"
+            if [ "$actual" != "$expected" ]; then
+              echo "Mismatch for N=$n: got '$actual', expected '$expected'" >&2
+              exit 1
+            fi
+          done
+
+      - name: Run R01-T060 test suite
+        run: |
+          set -euo pipefail
+          bash work/R01-T060/test.sh

@@ -1,0 +1,118 @@
+R01-T060 test and investigation session
+
+1. Local macOS run (BSD date)
+- OS: macOS 27.2.1 (Build 26B131, arm64)
+- Shell: GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+- Date implementation: BSD/macOS date (`date --version` exits 1; `date -d` exits 1)
+- Python: Python 3.9.6
+- ShellCheck: not installed locally on macOS (verified via Ubuntu container and GitHub Actions CI)
+- Local timezone: IST (+0530)
+
+Commands and output:
+$ date +"%F %H:%M:%S %Z"
+2026-12-01 00:21:05 IST
+
+$ date -v-1d +"%F %H:%M:%S %Z"
+2026-11-30 00:21:05 IST
+
+$ date -d "1 day ago" +"%F %H:%M:%S"
+date: illegal option -- d
+
+$ bash work/R01-T060/days_ago.sh 0
+2026-12-01
+$ bash work/R01-T060/days_ago.sh 1
+2026-11-30
+$ bash work/R01-T060/days_ago.sh 7
+2026-11-24
+
+$ bash work/R01-T060/test.sh
+=== Host environment ===
+Darwin Atharv-ka-MacBook-Pro.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:48:06 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8142 arm64
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+Detected date implementation: BSD/macOS
+Python 3.9.6
+=== Valid inputs (0, 1, 7) and Python calendar comparison ===
+PASS: N=0 -> 2026-12-01 (matches Python 2026-12-01)
+PASS: N=1 -> 2026-11-30 (matches Python 2026-11-30)
+PASS: N=7 -> 2026-11-24 (matches Python 2026-11-24)
+=== Invalid, missing, and negative argument handling ===
+PASS: rejected missing argument (Usage: /Users/atharv/Downloads/Bash-Oneliner/work/R01-T060/days_ago.sh <non-negative-integer>)
+PASS: rejected extra argument (Usage: /Users/atharv/Downloads/Bash-Oneliner/work/R01-T060/days_ago.sh <non-negative-integer>)
+PASS: rejected negative integer (-1) (Error: "-1" is not a non-negative integer)
+PASS: rejected non-numeric string (abc) (Error: "abc" is not a non-negative integer)
+PASS: rejected empty string (Error: "" is not a non-negative integer)
+PASS: rejected decimal number (1.5) (Error: "1.5" is not a non-negative integer)
+=== GNU vs BSD detection unit tests (isolated PATH stubs) ===
+PASS: GNU branch selected when date --version succeeds (GNU:3 days ago:+%F)
+PASS: BSD branch selected when date --version fails and -v-0d succeeds (BSD:-v-3d:+%F)
+PASS: unsupported date implementation rejected cleanly
+All R01-T060 tests passed.
+
+2. Linux run (Ubuntu 24.04.5 LTS Docker container, GNU date)
+- OS: Ubuntu 24.04.5 LTS (aarch64 Docker container)
+- Shell: GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)
+- Date implementation: date (GNU coreutils) 9.4
+- ShellCheck: version 0.9.0
+- Python: Python 3.12.3
+- Container timezone: UTC (+0000)
+
+Commands and output:
+$ date +"%F %H:%M:%S %Z"
+2026-11-30 18:51:29 UTC
+
+$ date -d "1 day ago" +"%F %H:%M:%S %Z"
+2026-11-29 18:51:29 UTC
+
+$ date -v-1d +"%F %H:%M:%S"
+date: invalid option -- 'v'
+
+$ python3 -c 'import yaml; yaml.safe_load(open(".github/workflows/r01-t060-days-ago.yml")); print("YAML OK")'
+YAML OK
+
+$ shellcheck work/R01-T060/days_ago.sh work/R01-T060/test.sh
+(exit 0, no warnings or errors)
+
+$ bash work/R01-T060/days_ago.sh 0
+2026-11-30
+$ bash work/R01-T060/days_ago.sh 1
+2026-11-29
+$ bash work/R01-T060/days_ago.sh 7
+2026-11-23
+
+$ bash work/R01-T060/test.sh
+=== Host environment ===
+Linux 3a1242b2502d 7.0.14-linuxkit #1 SMP PREEMPT Tue Nov 10 17:08:40 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)
+Detected date implementation: GNU (date (GNU coreutils) 9.4)
+Python 3.12.3
+=== Valid inputs (0, 1, 7) and Python calendar comparison ===
+PASS: N=0 -> 2026-11-30 (matches Python 2026-11-30)
+PASS: N=1 -> 2026-11-29 (matches Python 2026-11-29)
+PASS: N=7 -> 2026-11-23 (matches Python 2026-11-23)
+=== Invalid, missing, and negative argument handling ===
+PASS: rejected missing argument (Usage: /repo/work/R01-T060/days_ago.sh <non-negative-integer>)
+PASS: rejected extra argument (Usage: /repo/work/R01-T060/days_ago.sh <non-negative-integer>)
+PASS: rejected negative integer (-1) (Error: "-1" is not a non-negative integer)
+PASS: rejected non-numeric string (abc) (Error: "abc" is not a non-negative integer)
+PASS: rejected empty string (Error: "" is not a non-negative integer)
+PASS: rejected decimal number (1.5) (Error: "1.5" is not a non-negative integer)
+=== GNU vs BSD detection unit tests (isolated PATH stubs) ===
+PASS: GNU branch selected when date --version succeeds (GNU:3 days ago:+%F)
+PASS: BSD branch selected when date --version fails and -v-0d succeeds (BSD:-v-3d:+%F)
+PASS: unsupported date implementation rejected cleanly
+All R01-T060 tests passed.
+
+3. DST transition checks (TZ=America/New_York, verified on both macOS BSD date and Ubuntu GNU date)
+- Spring-forward (`2026-03-08` is 23h):
+  - `2026-03-09 00:30:00` minus `1 day`: `2026-03-08 00:30:00 EST -0500` (correct calendar day)
+  - `2026-03-09 00:30:00` minus `86400s`: `2026-03-07 23:30:00 EST -0500` (off by 1 calendar day)
+  - `2026-03-09 02:30:00` minus `1 day`: `2026-03-08 03:30:00 EDT -0400` (skipped `02:30` rolls forward +1h)
+- Fall-back (`2026-11-01` is 25h):
+  - `2026-11-02 00:30:00` minus `1 day`: `2026-11-01 00:30:00 EDT -0400`
+  - `2026-11-02 00:30:00` minus `86400s`: `2026-11-01 01:30:00 EDT -0400`
+
+4. Repository tests and GitHub Actions CI
+- Upstream `master` contains no separate repository-wide test suite (`README.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `_config.yml` only).
+- GitHub Actions workflow `.github/workflows/r01-t060-days-ago.yml` (`ubuntu-latest`, `macos-latest`) ran on commit `3bf4654` (https://github.com/atharv-docs/Bash-Oneliner/actions/runs/46490336179):
+  - `Test days_ago.sh (ubuntu-latest)`: PASS (Ensure ShellCheck is installed, Run ShellCheck, Compare days_ago.sh 0/1/7 against Python, Run R01-T060 test suite)
+  - `Test days_ago.sh (macos-latest)`: PASS (Ensure ShellCheck is installed, Run ShellCheck, Compare days_ago.sh 0/1/7 against Python, Run R01-T060 test suite)
