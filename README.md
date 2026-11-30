@@ -2437,6 +2437,10 @@ w
 ##### Print the user names of users currently logged in to the current host.
 ```bash
 users
+# Note: 'users' lists a username for each open login session (repeated if logged in multiple times).
+
+# List unique logged-in users:
+who | awk '{print $1}' | sort -u
 ```
 
 ##### Stop tailing a file on program terminate
