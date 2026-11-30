@@ -909,12 +909,18 @@ awk 'NF{NF-=1};1' filename
 # fileB:
 # d
 # e
-awk 'print FILENAME, NR,FNR,$0}' fileA fileB
+awk '{print FILENAME, NR, FNR, $0}' fileA fileB
 # fileA    1    1    a
 # fileA    2    2    b
 # fileA    3    3    c
 # fileB    4    1    d
 # fileB    5    2    e
+
+# Print lines of fileB whose first field appears in fileA (two-file idiom)
+awk 'NR==FNR{seen[$1]; next} $1 in seen' fileA fileB
+
+# Print lines of fileB whose first field does not appear in fileA (anti-join)
+awk 'NR==FNR{seen[$1]; next} !($1 in seen)' fileA fileB
 ```
 
 ##### AND gate
