@@ -563,9 +563,11 @@ grep -rl bbo /path/to/directory
 grep 'A\|B\|C\|D'
 ```
 
-##### Grep AND (e.g. A and B)
+##### Grep lines containing both A and B, in any order
 ```bash
-grep 'A.*B'
+# For a file, this matches both "A then B" and "B then A":
+grep 'A' file | grep 'B'
+# grep 'A.*B' only matches when A comes before B.
 ```
 
 ##### Regex any single character (e.g. ACB or AEB)
