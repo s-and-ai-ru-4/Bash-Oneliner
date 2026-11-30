@@ -642,7 +642,13 @@ sed -E '/^.{5}[^2]/d'
 
 ##### Edit infile (edit and save to file), (e.g. deleting the lines with 'bbo' and save to file)
 ```bash
+# Keep a backup (creates filename.bak):
+sed -i.bak "/bbo/d" filename
+
+# In-place edit without backup:
 sed -i "/bbo/d" filename
+# Note: macOS (BSD sed) requires -i '' when no backup is desired:
+# sed -i '' "/bbo/d" filename
 ```
 
 ##### When using variable (e.g. $i), use double quotes " "
