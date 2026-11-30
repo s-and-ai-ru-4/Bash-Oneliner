@@ -3314,9 +3314,18 @@ Alt+Shift+#
 # just add a "#" before~~
 ```
 
+
 ##### Get last history/record filename
 ```bash
+# Expand the last argument from the previous command (interactive Bash history):
 head !$
+
+# Use the last argument of the previous command (also works in scripts):
+head "$_"
+
+# Insert the previous command's last argument at the prompt:
+# Press Alt + . (or Esc, then .) in Bash Readline.
+# Press it repeatedly to cycle through earlier command arguments.
 ```
 
 ##### Clean screen

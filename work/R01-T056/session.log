@@ -1,0 +1,43 @@
+Interactive Bash session (recorded with script)
+Platform: Ubuntu 24.04.5 LTS (Linux aarch64 container)
+Shell: GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)
+
+Script started on 2026-11-30 19:25:31+00:00 [COMMAND="bash --noprofile --rcfile /tmp/test_bashrc -i" TERM="dumb" TTY="/dev/pts/0" COLUMNS="-1" LINES="-1"]
+
+1. Reuse the last argument with !$
+
+$ ls /etc/hostname
+/etc/hostname
+$ head !$
+head /etc/hostname
+b47d0b0c4a06
+
+2. Reuse the previous command's last argument with $_
+
+$ echo $_
+/etc/hostname
+
+3. Show where !$ and $_ differ (after redirection)
+
+$ printf '%s\n' hello > /tmp/r01-demo.txt
+$ echo "History last word: !$" "Previous command last argument: $_"
+echo "History last word: /tmp/r01-demo.txt" "Previous command last argument: $_"
+History last word: /tmp/r01-demo.txt Previous command last argument: hello
+
+4. Readline shortcut (Alt + . / Esc then .)
+
+In interactive Readline, pressing Alt + . (or Esc, then .) inserts the last argument of the previous command directly onto the command line:
+$ head /etc/hostname
+b47d0b0c4a06
+
+$ exit
+exit
+
+Script done on 2026-11-30 19:25:36+00:00 [COMMAND_EXIT_CODE="0"]
+
+5. Automated check script verification
+
+$ bash work/R01-T056/check.sh
+PASS: $_ works in a non-interactive Bash script.
+PASS: !$ expands in an interactive Bash session.
+All checks passed.
