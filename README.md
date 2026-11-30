@@ -978,7 +978,11 @@ awk '$1 ~ /^Linux/'
 
 ##### Sort a row (e.g. 1 40  35  12  23  --> 1 12    23  35  40)
 ```bash
+# Requires GNU awk (asort is a gawk extension and fails on mawk, busybox awk, and BSD awk; also prints a trailing tab)
 awk ' {split( $0, a, "\t" ); asort( a ); for( i = 1; i <= length(a); i++ ) printf( "%s\t", a[i] ); printf( "\n" ); }'
+
+# Portable alternative for a single tab-delimited row (no trailing tab; trailing '-' is required on BSD/macOS paste):
+tr '\t' '\n' | sort -n | paste -sd '\t' -
 ```
 
 ##### Subtract previous row values (add column6 which equal to column4 minus last column5)

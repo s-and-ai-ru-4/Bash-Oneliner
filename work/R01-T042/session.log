@@ -1,0 +1,52 @@
+=== Environment 1: Alpine Linux container (podman) ===
+$ podman run --rm alpine sh -c 'apk add --no-cache gawk mawk coreutils >/dev/null 2>&1; gawk --version | head -n 1; mawk -W version 2>&1 | head -n 1; busybox | head -n 1'
+GNU Awk 5.3.2, API 4.0
+mawk 1.3.4 20260302
+BusyBox v1.37.0 (2026-01-10 15:38:28 UTC) multi-call binary.
+
+$ printf '1\t40\t35\t12\t23\n' | gawk ' {split( $0, a, "\t" ); asort( a ); for( i = 1; i <= length(a); i++ ) printf( "%s\t", a[i] ); printf( "\n" ); }' | cat -A
+1^I12^I23^I35^I40^I$
+
+$ printf '1\t40\t35\t12\t23\n' | mawk ' {split( $0, a, "\t" ); asort( a ); for( i = 1; i <= length(a); i++ ) printf( "%s\t", a[i] ); printf( "\n" ); }'
+mawk: line 2: function asort never defined
+exit=2
+
+$ printf '1\t40\t35\t12\t23\n' | busybox awk ' {split( $0, a, "\t" ); asort( a ); for( i = 1; i <= length(a); i++ ) printf( "%s\t", a[i] ); printf( "\n" ); }'
+awk: cmd. line:1: Call to undefined function
+exit=1
+
+$ podman run --rm -v /Users/ishtaaarora/Desktop/Snaiassignment/Bash-Oneliner:/repo:ro alpine sh -c 'apk add --no-cache bash gawk mawk coreutils grep sed >/dev/null 2>&1; bash /repo/work/R01-T042/check.sh'
+=== 1. Check original command on gawk (trailing tab via cat -A / cat -vet) ===
+gawk visible: 1^I12^I23^I35^I40^I$
+=== 2. Check original command fails on mawk (and busybox awk if installed) ===
+mawk (exit 2): mawk: line 2: function asort never defined
+busybox awk (exit 1): awk: cmd. line:1: Call to undefined function
+=== 3. Verify 3 test rows match across gawk (normalized) and both portable versions ===
+PASS: POSIX awk insertion sort on gawk
+PASS: POSIX awk insertion sort on mawk
+PASS: POSIX awk insertion sort on awk
+PASS: tr | sort -n | paste -sd '\t' - matches normalized gawk for all 3 rows
+=== 4. Check README.md entry ===
+PASS: README.md contains GNU-only comment and portable alternative
+ALL CHECKS PASSED
+
+=== Environment 2: macOS Darwin arm64 ===
+$ printf '1\t40\t35\t12\t23\n' | /usr/bin/awk ' {split( $0, a, "\t" ); asort( a ); for( i = 1; i <= length(a); i++ ) printf( "%s\t", a[i] ); printf( "\n" ); }'
+/usr/bin/awk: calling undefined function asort
+ input record number 1, file 
+ source line number 1
+
+$ bash work/R01-T042/check.sh
+=== 1. Check original command on gawk (trailing tab via cat -A / cat -vet) ===
+gawk visible: 1^I12^I23^I35^I40^I$
+=== 2. Check original command fails on mawk (and busybox awk if installed) ===
+mawk (exit 2): mawk: line 2: function asort never defined
+busybox: not installed on host (verified separately in Alpine Linux container)
+=== 3. Verify 3 test rows match across gawk (normalized) and both portable versions ===
+PASS: POSIX awk insertion sort on gawk
+PASS: POSIX awk insertion sort on mawk
+PASS: POSIX awk insertion sort on awk
+PASS: tr | sort -n | paste -sd '\t' - matches normalized gawk for all 3 rows
+=== 4. Check README.md entry ===
+PASS: README.md contains GNU-only comment and portable alternative
+ALL CHECKS PASSED
