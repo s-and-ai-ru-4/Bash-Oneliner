@@ -1,0 +1,65 @@
+Interactive Session Log for Task R01-T028
+Student: Vishnu Kumawat (2601010389)
+Platform: Darwin arm64 (macOS)
+Tools: who (BSD & GNU coreutils 9.12), sysctl, bats 1.14.0
+
+================================================================================
+1. Running who options
+================================================================================
+$ who
+(no active tty users)
+
+$ who -b
+         system boot  2026-11-28 23:52
+
+$ who -q
+# users=0
+
+$ who -u
+(no active tty users)
+
+$ who -H
+NAME     LINE         TIME             COMMENT
+
+$ who -a
+         system boot  2026-11-28 23:52
+
+================================================================================
+2. Boot Time Comparison: who -b vs sysctl / uptime
+================================================================================
+$ who -b
+         system boot  2026-11-28 23:52
+
+$ sysctl -n kern.boottime
+{ sec = 1795890132, usec = 932525 } Sat Nov 28 23:52:12 2026
+
+$ uptime
+15:53  up 1 day, 16:02, 0 users, load averages: 2.84 2.16 1.88
+
+--> who -b reads the BOOT_TIME record from the utmp/utmpx database.
+--> uptime / sysctl query the kernel boottime directly.
+
+================================================================================
+3. Automated Checks Output
+================================================================================
+$ ./work/R01-T028/check.sh
+=== Running R01-T028 Automated Checks ===
+Platform: Darwin arm64
+Bash version: 3.2.57(1)-release
+Using who executable: gwho
+--- 1. Testing 'who' ---
+--- 2. Testing 'who -b' (boot time) ---
+         system boot  2026-11-28 23:52
+--- 3. Testing 'who -q' (quick count) ---
+# users=0
+--- 4. Testing 'who -u' (users with idle time) ---
+--- 5. Testing 'who -H' (headers) ---
+NAME     LINE         TIME             COMMENT
+--- 6. Testing 'who -a' (all) ---
+         system boot  2026-11-28 23:52
+--- 7. Comparing who -b with uptime ---
+who -b reports:          system boot  2026-11-28 23:52
+sysctl boottime reports: { sec = 1795890132, usec = 932525 } Sat Nov 28 23:52:12 2026
+--- 8. Verifying README.md L2428 entry ---
+PASS: README.md contains both 'who -b' and 'who -q' examples.
+✅ All R01-T028 checks passed successfully!

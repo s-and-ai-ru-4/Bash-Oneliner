@@ -2428,6 +2428,14 @@ lastb
 ##### Show a listing of current logged in users, print information of them
 ```bash
 who
+
+# Show time of last system boot
+who -b
+#          system boot  2026-11-28 23:52
+
+# Quick mode: list all login names and number of users logged on
+who -q
+# # users=0
 ```
 ##### Show who is logged on and what they are doing
 ```bash
