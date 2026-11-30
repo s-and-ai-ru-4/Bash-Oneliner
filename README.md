@@ -1444,6 +1444,9 @@ pwgen 13 5
 ##### Random pick 100 lines from a file
 ```bash
 shuf -n 100 filename
+# by default shuf never picks the same line twice (if the file has < 100 lines, you get them all, shuffled)
+# -r: pick with repeats, so you always get exactly 100 lines and a line can appear more than once
+shuf -n 100 -r filename
 ```
 
 ##### Random order (lucky draw)
