@@ -1,0 +1,5 @@
+LIMIT                        VALUE        SCOPE
+kernel.pid_max               32768        highest PID number system-wide
+kernel.threads-max           64034        total threads system-wide
+ulimit -u (RLIMIT_NPROC)     32017        processes per user (this shell + children)
+cgroup pids.max              30349        tasks in this cgroup/container
