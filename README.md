@@ -1149,9 +1149,17 @@ find mso*/ -name M* -printf "%f\n"
 find / -type f -size +4G
 ```
 
-##### Find and delete file with size less than (e.g. 74 byte)
+##### Find and delete small files (e.g. .mso files smaller than 74 bytes)
 ```bash
-find . -name "*.mso" -size -74c -delete
+# SAFETY: restrict to regular files (-type f) so directories named *.mso are never matched,
+# run the exact find expression with -print first, and inspect the results.
+# Only replace -print with -delete after confirming the list is correct.
+find . -type f -name "*.mso" -size -74c -print
+
+# -size uses units rounded up to the next unit.
+# Therefore -size -1k matches only empty files; use -size -1024c
+# when you mean files smaller than 1024 bytes.
+find . -type f -name "*.mso" -size -74c -delete
 
 # M for MB, etc
 ```

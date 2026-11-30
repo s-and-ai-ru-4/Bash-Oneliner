@@ -1,0 +1,33 @@
+R01-T058 test run evidence
+
+Environment used:
+- OS: Ubuntu 24.04.5 LTS (Linux aarch64 Docker container)
+- Bash: GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)
+- GNU findutils: find (GNU findutils) 4.9.0
+- Bats: Bats 1.10.0
+
+Test command:
+$ bats work/R01-T058/test.bats
+
+Actual test output:
+1..6
+ok 1 dry run lists only the 0, 10 and 73 byte files
+ok 2 -size -1k matches only the empty file
+ok 3 -size -1024c matches files from 0 through 1023 bytes
+ok 4 correct delete expression removes only files under 74 bytes
+ok 5 wrong option order is contained inside this disposable sandbox
+ok 6 -type f skips directories named *.mso during print and delete
+
+Summary:
+- Total: 6
+- Passed: 6
+- Failed: 0
+- Result: PASS (exit code 0)
+
+Observations:
+- Repository was mounted read-only (`/repo:ro`) inside the container, and every Bats test created and cleaned up its own temporary sandbox via `mktemp -d`.
+- Test 1 verifies `-type f -name '*.mso' -size -74c -print` dry-run matching for `0`, `10`, and `73` byte regular `.mso` files regardless of `find` traversal order.
+- Tests 2 and 3 confirm GNU `find` size rounding: `-size -1k` matched only `empty.mso` (0 bytes), whereas `-size -1024c` matched 0, 10, 73, 74, and 75-byte files and excluded `two_thousand.mso`.
+- Test 4 confirms `-print` followed by `-type f -name '*.mso' -size -74c -delete` deletes only regular files under 74 bytes and leaves 74, 75, and 2000-byte files intact.
+- Test 5 includes a non-`.mso` fixture (`non_mso.txt`) alongside the six `.mso` fixtures inside the disposable sandbox and confirms `find . -delete -name '*.mso'` deletes all of them because `-delete` evaluates before `-name`.
+- Test 6 creates a directory named `dir.mso` inside the disposable sandbox and verifies `-type f` prevents `find` from matching it in `-print` or deleting it with `-delete`.
