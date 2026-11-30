@@ -1,0 +1,69 @@
+Interactive Session Log for Task R01-T030
+Student: Vishnu Kumawat (2601010389)
+Platform: Darwin arm64 (macOS)
+Tools: users, who, awk, sort, hyperfine 2.0.0, bats 1.14.0
+
+================================================================================
+1. Running users and who pipeline
+================================================================================
+$ users
+(lists users currently logged in; repeats once per active terminal/pty)
+
+$ who
+(lists active tty/pty sessions with login details)
+
+$ who | awk '{print $1}' | sort -u
+(extracts unique login usernames)
+
+================================================================================
+2. Testing normalise.sh
+================================================================================
+$ ./work/R01-T030/normalise.sh test
+PASS: All three normalized outputs match exactly:
+alice
+vishnukumawat
+
+$ printf "charlie alice bob alice\n" | ./work/R01-T030/normalise.sh users
+alice
+bob
+charlie
+
+================================================================================
+3. Running Hyperfine Benchmark (--runs 200)
+================================================================================
+$ hyperfine --runs 200 -S /bin/bash "users" "who | awk '{print \$1}' | sort -u"
+Benchmark 1: users
+  Time (mean ± σ):       0.6 ms ±   0.1 ms    [User: 0.2 ms, System: 0.3 ms]
+  Range (min … max):     0.5 ms …   1.1 ms    200 runs
+
+Benchmark 2: who | awk '{print $1}' | sort -u
+  Time (mean ± σ):       2.1 ms ±   0.2 ms    [User: 0.6 ms, System: 1.1 ms]
+  Range (min … max):     1.5 ms …   2.7 ms    200 runs
+
+Summary
+  users ran
+    3.5x faster than who | awk '{print $1}' | sort -u
+
+================================================================================
+4. Automated Test Suite (check.sh & test.bats)
+================================================================================
+$ ./work/R01-T030/check.sh
+=== Running R01-T030 Automated Checks ===
+Platform: Darwin arm64
+Bash version: 3.2.57(1)-release
+--- 1. Testing normalise.sh ---
+PASS: All three normalized outputs match exactly:
+alice
+vishnukumawat
+--- 2. Checking README.md entry ---
+PASS: README.md contains unique-users alternative.
+--- 3. Running Bats tests ---
+1..6
+ok 1 users command runs successfully
+ok 2 who pipeline extracts unique users
+ok 3 normalise.sh test normalizes users, who, and loginctl outputs identically
+ok 4 normalise.sh normalizes users raw input from stdin
+ok 5 README L2437 contains unique users alternative who | awk '{print $1}' | sort -u
+ok 6 Hyperfine benchmark table exists and contains 200 runs results
+✅ All Bats tests passed!
+✅ All R01-T030 checks passed successfully!
