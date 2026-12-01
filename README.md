@@ -1410,11 +1410,18 @@ curl https://transfer.sh/tG8rM/filename.txt -o filename.txt
 ##### Download file if necessary
 ```bash
 data=file.txt
-url=http://www.example.net/$data
-if [ ! -s $data ];then
-    echo "downloading test data..."
-    wget $url
+url=https://raw.githubusercontent.com/onceupon/Bash-Oneliner/master/LICENSE
+tmp="${data}.part"
+trap 'rm -f "$tmp"' EXIT
+
+if [ ! -s "$data" ]; then
+    curl -fsSL --retry 2 -o "$tmp" "$url" && mv "$tmp" "$data"
 fi
+
+# Alternative: update an existing file only when the server reports it changed.
+# This If-Modified-Since form requires the server to send Last-Modified.
+# curl -fsSL --retry 2 -z "$data" -o "$data" "$url"
+# raw GitHub sent ETag but no Last-Modified here; use --etag-compare/--etag-save there.
 ```
 
 ##### Wget to a filename (when a long name)
