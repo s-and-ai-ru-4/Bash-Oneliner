@@ -1,0 +1,32 @@
+name: R01-T050 Prefix One-Liner Cross-Platform CI
+
+on:
+  push:
+    branches:
+      - "student/2601010082/R01-T050"
+  pull_request:
+    paths:
+      - "work/R01-T050/**"
+      - ".github/workflows/r01-t050-prefix.yml"
+      - "README.md"
+
+jobs:
+  test-prefix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show environment versions
+        run: |
+          uname -a
+          bash --version | head -n 1
+          sed --version 2>&1 | head -n 1 || echo "BSD sed (macOS)"
+          awk --version 2>&1 | head -n 1 || echo "BSD/One True awk (macOS)"
+
+      - name: Run R01-T050 test suite
+        run: bash work/R01-T050/test.sh

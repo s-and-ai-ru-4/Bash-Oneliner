@@ -699,6 +699,10 @@ sed '$a\'
 ##### Add string to beginning of every line (e.g. 'bbo')
 ```bash
 sed -e 's/^/bbo/' filename
+
+# or (portable awk; preserves \r in CRLF files and adds a trailing newline if missing)
+awk '{print "bbo" $0}' filename
+# Note: on CRLF (Windows) files, both sed and awk preserve the trailing \r (^M) before \n.
 ```
 
 ##### Add string to end of each line (e.g. "}")
