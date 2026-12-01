@@ -2080,6 +2080,9 @@ more /proc/cpuinfo
 
 # or
 lscpu
+
+# or (usable CPU count; may be lower than /proc/cpuinfo under cgroup quotas or CPU affinity)
+nproc
 ```
 
 ##### Set quota for user (e.g. disk soft limit: 120586240; hard limit: 125829120)
