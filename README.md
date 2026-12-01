@@ -2824,7 +2824,13 @@ tr '\n' ' ' <filename
 
 ##### To uppercase/lowercase
 ```bash
-tr /a-z/ /A-Z/
+printf '%s\n' 'hello/world' | tr '[:lower:]' '[:upper:]'
+# HELLO/WORLD
+
+# Bash 4+ alternative; non-ASCII case conversion varies by tool and locale:
+text='hello/world'
+printf '%s\n' "${text^^}"
+# HELLO/WORLD
 
 ```
 ##### Translate a range of characters (e.g. substitute a-z into a)
