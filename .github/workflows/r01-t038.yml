@@ -1,0 +1,14 @@
+name: R01-T038 sed portability
+
+on: [push, pull_request]
+
+jobs:
+  sed-last-line:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare sed output with expected fixtures
+        run: bash work/R01-T038/test.sh
