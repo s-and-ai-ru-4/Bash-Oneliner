@@ -66,6 +66,11 @@ Esc + l
 # converts text from cursor to the end of the word to lowercase.
 Esc + c
 # converts letter under the cursor to uppercase, rest of the word to lowercase.
+
+# These shortcuts use Emacs editing mode.
+# Press Esc, release it, then press the letter.
+# Check the uppercase Readline key bindings:
+bind -P | grep upcase
 ```
 
 ##### Run history number (e.g. 53)

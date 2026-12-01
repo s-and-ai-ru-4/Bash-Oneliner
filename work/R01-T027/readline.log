@@ -1,0 +1,42 @@
+Script started on 2026-12-01 11:13:10+00:00 [COMMAND="bash --noprofile --norc -i" TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="79" LINES="20"]
+[?2004hbash-5.2$ [7mset -o emacs[27m[C[C[C[C[C[C[C[C[C[Cset -o emacs
+[?2004l[?2004hbash-5.2$ [7mecho hello[27mecho hello
+[?2004lhello
+[?2004hbash-5.2$ echoe [K [K[K[K [Ko hello
+[?2004lhello
+[?2004hbash-5.2$ echoo[K helloHELLO
+[?2004lHELLO
+[?2004hbash-5.2$ [7mecho HELLO[27mecho HELLO
+[?2004lHELLO
+[?2004hbash-5.2$ [7mecho HELLO[27mecho HELLO
+.git/               LICENSE             _config.yml
+CODE_OF_CONDUCT.md  README.md           work/
+bash-5.2$ echo HELLO
+.git/               LICENSE             _config.yml
+CODE_OF_CONDUCT.md  README.md           work/
+bash-5.2$ echo HELLOhello
+[?2004lhello
+[?2004hbash-5.2$ [7mecho hello[27mecho hello
+[?2004lhello
+[?2004hbash-5.2$ [7mecho hello[27mecho hellochello[1PhelloE[C[C[C[7mecho hello[27m hello[10@echo hello[C[C[C[C[C[C[C[C[C[C[1Pecho hell[1P hello[1P hello[C[C[C[C[C[C[K[C[C[C[C[C[C[C[C[C[C[K[7mecho hello[27m[1Pecho helloHello
+[?2004lHello
+[?2004hbash-5.2$ [7mbind -P | grep -E 'upcase-word|downcase-word|capitalize-word'[27m[C[C[C[C[C[C[C[C[C[Cbind -P | grep -E 'upcase-word|downcase-word|capitalize-word'
+[?2004lcapitalize-word can be found on "\ec".
+downcase-word can be found on "\el".
+upcase-word can be found on "\eu".
+[?2004hbash-5.2$ [7mprintf '%s\n' '"\C-xu": upcase-word' > work/R01-T027/test.inputrc[27m[C[C[C[C[C[C[C[C[C[Cprintf '%s\n' '"\C-xu": upcase-word' > work/R01-T027/test.inputrc
+[?2004l[?2004hbash-5.2$ [7mbind -f work/R01-T027/test.inputrc[27m[C[C[C[C[C[C[C[C[C[Cbind -f work/R01-T027/test.inputrc
+[?2004l[?2004hbash-5.2$ [7mbind -P | grep upcase-word[27m[C[C[C[C[C[C[C[C[C[Cbind -P | grep upcase-word
+[?2004lupcase-word can be found on "\C-xu", "\eu".
+[?2004hbash-5.2$ [7mecho custom[27m[1Pecho customb[Kb[Kucustomxcustom[1Pcustom[1Pcustomxcustomxcustomxcustom[1Pcustom[1Pcustom[1Pcustomucustom[1Pcustomucustom[1Pcustom[1Pcustom[1Pcustom[1Pcustom[1Pustom[C[C[C[C[C[C[K[K[K[K[K[K[Kecho custome[Kb[Kucustom[1Pcustomxcustomxcustom[1Pcustom[1Pcustom[7mecho [27mcustom[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[5Pcustom[C[C[C[C[C[C[K[K[K[K[K[Kecho custom[Kecho e[Kcut[Ksy[Ktom[7mecho [27mcustom[C[C[C[C[C[3Pecho cus[K[K[KcustomCUSTOM
+[?2004lCUSTOM
+[?2004hbash-5.2$ [7mset -o vi[27mset -o vi
+[?2004l[?2004hbash-5.2$ [7mbind -P | grep -E 'upcase-word|downcase-word|capitalize-word'[27m[C[C[C[C[C[C[C[C[C[Cbind -P | grep -E 'upcase-word|downcase-word|capitalize-word'
+[?2004lcapitalize-word is not bound to any keys
+downcase-word is not bound to any keys
+upcase-word is not bound to any keys
+[?2004hbash-5.2$ [7mset -o emacs[27m[C[C[C[C[C[C[C[C[C[Cset -o emacs
+[?2004l[?2004hbash-5.2$ [7mexit[27mexit
+[?2004lexit
+
+Script done on 2026-12-01 11:22:46+00:00 [COMMAND_EXIT_CODE="0"]

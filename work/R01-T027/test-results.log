@@ -1,0 +1,9 @@
+upcase-word can be found on "\C-xu", "\eu".
+PASS: Custom uppercase binding
+upcase-word can be found on "\C-xu", "\eu".
+PASS: Default uppercase binding
+downcase-word can be found on "\el".
+PASS: Default lowercase binding
+capitalize-word can be found on "\ec".
+PASS: Default capitalize binding
+All 4 checks passed
