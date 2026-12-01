@@ -816,7 +816,11 @@ sed 's=/=\\/=g'
 
 ##### Replace with wildcard (e.g A-1-e or A-2-e or A-3-e....)
 ```bash
+# Greedy .* may also remove text between multiple tokens.
 sed 's/A-.*-e//g' filename
+
+# Restrict the match to characters other than hyphens.
+sed 's/A-[^-]*-e//g' filename
 ```
 
 ##### Remove last character of file

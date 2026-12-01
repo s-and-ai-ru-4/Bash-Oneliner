@@ -1,0 +1,15 @@
+FAIL: Exercise 1
+Expected: < x >
+Actual:   <>
+FAIL: Exercise 2
+Expected: < A-cat-e >
+Actual:   <>
+FAIL: Exercise 3
+Expected: <X and X>
+Actual:   <>
+PASS: Exercise 4
+PASS: Exercise 5
+FAIL: Exercise 6
+Expected: < A-ab-cd-e>
+Actual:   <>
+2 passed, 4 failed
