@@ -2535,6 +2535,11 @@ lsblk -io KNAME,TYPE,MODEL,VENDOR,SIZE,ROTA
 ##### List all PCI (Peripheral Component Interconnect) devices
 ```bash
 lspci
+
+# Show device names and numeric vendor:device IDs.
+# Device information comes from /sys and names from pci.ids.
+lspci -nn
+
 # List information about NIC
 lspci | egrep -i --color 'network|ethernet'
 ```
