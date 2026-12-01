@@ -669,7 +669,11 @@ sed '/^$/d'
 ```
 ##### Delete/remove last line
 ```bash
+# Works with GNU and BSD sed.
 sed '$d'
+
+# awk alternative:
+awk 'NR>1 { print prev } { prev=$0 }'
 ```
 
 ##### Delete/remove last character from end of file
