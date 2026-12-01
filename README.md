@@ -749,9 +749,13 @@ sed -n 500,5000p filename
 
 ##### Print every nth lines
 ```bash
+# Note: first~step is a GNU sed extension (not supported in POSIX or BSD/macOS sed)
 sed -n '0~3p' filename
 
 # catch 0: start; 3: step
+
+# or (portable awk alternative)
+awk 'NR%3==0' filename
 ```
 
 ##### Print every odd # lines
