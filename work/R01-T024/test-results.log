@@ -1,0 +1,5 @@
+1..4
+ok 1 Valid URL creates a non-empty file
+ok 2 Invalid URL fails without leaving an output file
+ok 3 Failed download preserves an existing file
+ok 4 Failed download removes temporary files

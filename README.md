@@ -1419,7 +1419,11 @@ fi
 
 ##### Wget to a filename (when a long name)
 ```bash
+# Warning: wget -O may leave an empty or partial file if a download fails.
 wget -O filename "http://example.net"
+
+# Alternative: fail on HTTP errors and follow redirects.
+curl -fsSL -o filename "http://example.net"
 ```
 
 ##### Wget files to a folder
