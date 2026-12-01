@@ -1,0 +1,4 @@
++ awk -v a=bbo -v b=obb '==a && 0=b' work/R01-T025/fixture.txt
+awk: cmd. line:1: ==a && 0=b
+awk: cmd. line:1: ^ syntax error
++ set +x
