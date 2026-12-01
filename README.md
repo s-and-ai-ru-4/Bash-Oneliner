@@ -661,11 +661,14 @@ sed -e "\$s/\$/\n+--$3-----+/"
 
 ##### Delete/remove empty lines
 ```bash
+# Note: \s is a GNU sed extension (not portable to POSIX, BSD/macOS, or BusyBox sed)
 sed '/^\s*$/d'
 
-# or
-
+# or (only removes truly empty lines; keeps spaces/tabs and CRLF blank lines)
 sed '/^$/d'
+
+# or (POSIX-portable across GNU, BSD/macOS, and BusyBox sed; also removes CRLF blank lines)
+sed '/^[[:space:]]*$/d'
 ```
 ##### Delete/remove last line
 ```bash
